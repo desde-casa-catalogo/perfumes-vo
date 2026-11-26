@@ -61,7 +61,37 @@ a{color:inherit;text-decoration:none}
 .wa-float svg{width:28px;height:28px;fill:#0b0b0c}
 
 @media (prefers-reduced-motion:reduce){.tube{animation:none}}
-@media (max-width:600px){header .tube[style*="left:23%"],header .tube[style*="left:38%"],header .tube[style*="left:62%"],header .tube[style*="left:77%"]{display:none}header .tube[style*="left:9%"]{left:5%!important}header .tube[style*="left:91%"]{left:95%!important}}
+@keyframes pulseM{
+ 0%,100%{opacity:.9;box-shadow:0 0 3px #fff4dc,0 0 9px #f8e8c8,0 0 20px #eccf9a,0 0 42px rgba(236,207,154,.75),0 0 80px rgba(236,207,154,.5)}
+ 50%{opacity:1;box-shadow:0 0 5px #fff,0 0 14px #fff1d6,0 0 30px #f0d49e,0 0 64px rgba(240,212,158,.9),0 0 110px rgba(240,212,158,.6)}}
+@media (max-width:600px){
+ header{background:radial-gradient(ellipse at 50% 32%,rgba(232,211,185,.28),transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(232,211,185,.1),transparent 60%),linear-gradient(180deg,#0c0e11 0%,#07080a 100%)!important}
+ header .tube{width:3px;animation-name:pulseM}
+ header .tube[style*="left:38%"],header .tube[style*="left:62%"]{opacity:.8}
+ header p{text-shadow:0 0 10px #07080a,0 0 18px #07080a}
+ .btn-line{background:rgba(7,8,10,.75)}
+ .sep .tube{width:3px;animation-name:pulseM}
+}
+
+/* lista de fragancias */
+.fx-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:40px}
+.fx-tab{flex:1 1 calc(50% - 8px);min-height:48px;padding:0 16px;background:transparent;border:1px solid rgba(232,211,185,.4);color:#e8d3b9;font:700 14px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.fx-tab small{font-weight:500;opacity:.75;margin-left:6px;letter-spacing:.02em}
+.fx-tab:hover{background:rgba(232,211,185,.1)}
+.fx-tab[aria-pressed="true"]{background:#e8d3b9;color:#0b0b0c}
+.fx-search{display:block;width:100%;max-width:520px;margin:20px auto 0;height:52px;padding:0 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);color:#d9dbdf;font:400 16px 'Inter',system-ui,sans-serif;border-radius:2px;outline:none}
+.fx-search::placeholder{color:#7c8087}
+.fx-search{color-scheme:dark}
+.fx-search:focus{border-color:#e8d3b9;box-shadow:0 0 18px rgba(232,211,185,.18)}
+.fx-box{margin-top:20px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02);max-height:560px;overflow-y:auto;padding:6px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:32px;align-content:start;scrollbar-width:thin;scrollbar-color:#e8d3b9 transparent;-webkit-overflow-scrolling:touch}
+.fx-item{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.fx-name{display:block;font-size:14px;font-weight:600;letter-spacing:.05em;color:#d9dbdf;line-height:1.35}
+.fx-brand{display:block;margin-top:2px;font-size:12px;letter-spacing:.04em;color:#8a8e96}
+.fx-empty{grid-column:1/-1;padding:36px 0;text-align:center;color:#9a9ea6}
+.fx-u{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:8px;border:1px solid #e8d3b9;border-radius:50%;color:#e8d3b9;font-size:11px;font-weight:700;letter-spacing:0;vertical-align:1px}
+.fx-legend{margin:12px 0 0;text-align:center;font-size:13px;color:#8a8e96}
+.fx-note{margin:0;font-size:16px;color:#9a9ea6}
+@media (min-width:700px){.fx-tab{flex:0 1 auto;min-width:150px}}
 </style>
 </head>
 <body>
@@ -77,9 +107,8 @@ a{color:inherit;text-decoration:none}
     <div class="tube" style="left:77%;top:6%;height:72%;animation-delay:-1s"></div>
     <div class="tube" style="left:91%;top:26%;height:54%;animation-delay:-2.2s"></div>
     <div style="position:relative;z-index:2;max-width:760px">
-      <p class="eyebrow" style="margin-bottom:8px">Rosario · Frasco de 120 ml</p>
       <h1 style="margin:0"><img src="logo.webp" alt="VO Perfumes, imitaciones de importados" style="display:block;width:min(88vw,560px);height:auto;margin:0 auto"></h1>
-      <p style="margin:12px auto 0;max-width:440px;font-size:17px;line-height:1.6;color:#9a9ea6">Femeninos y masculinos. Envío gratis en zona oeste.</p>
+      <p style="margin:12px auto 0;max-width:440px;font-size:17px;line-height:1.6;color:#9a9ea6">Femeninos y masculinos.</p>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px">
         <a class="btn btn-solid" href="#precios" style="flex:1 1 220px;max-width:300px">Ver precios</a>
         <a class="btn btn-line" href="#fragancias" style="flex:1 1 220px;max-width:300px">Lista de fragancias disponibles</a>
@@ -124,7 +153,7 @@ a{color:inherit;text-decoration:none}
     <div class="wrap">
       <div class="center">
         <p class="eyebrow">Precios</p>
-        <h2 class="h2">Un perfume,<br>tres formas de pagarlo</h2>
+        <h2 class="h2">Opciones de pago</h2>
       </div>
       <div class="row" style="margin-top:48px">
         <div class="card" style="flex:1 1 280px;border-color:#e8d3b9;box-shadow:0 0 40px rgba(232,211,185,.08)">
@@ -152,10 +181,9 @@ a{color:inherit;text-decoration:none}
   <section id="pagos" class="sec">
     <div class="wrap" style="max-width:760px">
       <div class="center">
-        <p class="eyebrow">Formas de pago</p>
         <h2 class="h2">Pagá como te quede cómodo</h2>
       </div>
-      <p style="margin:40px auto 0;text-align:center;font-size:clamp(22px,5.5vw,32px);font-weight:500;line-height:1.4;color:#e4e5e8">Los pedidos se reservan con el <span style="color:#e8d3b9;font-weight:700">50% de anticipo</span>.</p>
+      <p style="margin:40px auto 0;text-align:center;font-size:clamp(22px,5.5vw,32px);font-weight:500;line-height:1.4;color:#e4e5e8">Los pedidos son por encargue, abonando el <span style="color:#e8d3b9;font-weight:700">50% de anticipo</span> sin excepción.</p>
     </div>
   </section>
 
@@ -179,20 +207,19 @@ a{color:inherit;text-decoration:none}
 
   <!-- FRAGANCIAS (destino del botón del hero) -->
   <section id="fragancias" class="sec">
-    <div class="wrap">
+    <div class="wrap" style="max-width:960px">
       <div class="center">
         <p class="eyebrow">Fragancias</p>
         <h2 class="h2">Lista disponible</h2>
+        <p class="sub">Buscá tu perfume por nombre o por marca.</p>
       </div>
-      <div class="row" style="margin-top:48px">
-        <div class="card" style="flex:1 1 320px">
-          <p class="cardlabel" style="color:#e8d3b9">Femeninos</p>
-          <p style="margin:16px 0 0;line-height:1.7;color:#7c8087">[Listado de fragancias femeninas]</p>
-        </div>
-        <div class="card" style="flex:1 1 320px">
-          <p class="cardlabel" style="color:#e8d3b9">Masculinos</p>
-          <p style="margin:16px 0 0;line-height:1.7;color:#7c8087">[Listado de fragancias masculinas]</p>
-        </div>
+      <div class="fx-tabs" role="group" aria-label="Categorías"><button type="button" class="fx-tab" data-cat="Femeninos" aria-pressed="true">Femeninos<small></small></button><button type="button" class="fx-tab" data-cat="Masculinos" aria-pressed="false">Masculinos<small></small></button></div>
+      <input id="fx-q" class="fx-search" type="search" placeholder="Buscar perfume o marca" aria-label="Buscar perfume o marca" autocomplete="off">
+      <p class="fx-legend"><span class="fx-u" style="margin:0 6px 0 0">U</span>Unisex: también se puede usar en la otra lista</p>
+      <div id="fx-list" class="fx-box" tabindex="0" aria-live="polite"></div>
+      <div class="center" style="margin-top:36px">
+        <p class="fx-note">¿No encontrás el que buscás? Consultanos.</p>
+        <a class="btn btn-solid" href="https://wa.me/5493416019832?text=Hola!%20Quer%C3%ADa%20consultar%20por%20el%20perfume" style="width:100%;max-width:360px;margin-top:16px">Consultar por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -223,5 +250,24 @@ a{color:inherit;text-decoration:none}
   </a>
 
 </div>
+<script>
+(function(){
+var DATA={"Femeninos":[["212","Carolina Herrera",0],["212 SEXY","Carolina Herrera",0],["212 VIP","Carolina Herrera",0],["212 VIP ROSE","Carolina Herrera",0],["ABSOLUTELY IRRESISTIBLE","Givenchy",0],["ADDICT","Dior",0],["ALIEN","Thierry Mugler",0],["ALIEN GODDESS","",0],["ALLURE","Chanel",0],["AMARIGE","Givenchy",0],["AMOR AMOR","Cacharel",0],["AMOR AMOR TENTACION","",0],["ANAIS ANAIS","Cacharel",0],["ANGEL","Thierry Mugler",0],["ANGEL JINOCENT","Thierry Mugler",0],["ANGEL LE SECRET","Givenchy",0],["ANGEL NOVA","",0],["ANGEL OU DEMON","Givenchy",0],["ANIMAL","Lyon",0],["AQUA DE GIO","Armani",0],["ARABIAN TONKA","",1],["BABY DOLL","",0],["BACCARAT ROUGE","",1],["BAMBOO","Gucci",0],["BANANA REPUBLIC","",0],["BE","Calvin Klein",1],["BE DELICIOUS","Donna Karan",0],["BEAUTY","",0],["BLACK CODE","Armani",0],["BLACK OPIUM","Yves Saint Laurent",0],["BLACK XS L'APHRODISIAQUE","",0],["BLUE","Ralph Lauren",0],["BOCAGE","Lancôme",0],["BONBON","Viktor & Rolf",0],["BOSS INTENSE","",0],["BOSS ORANGE","",0],["BRIGHT CRYSTAL","",0],["BRIT WOMAN","",0],["BULGARY","",0],["BURBERRY","",0],["BURBERRY SPORT","",0],["BY DOLCE Y GABBANA","",0],["C.HERRERA CLASSICO","",0],["CATCH ME","CACHAREL",0],["CH EAU SUBLIME","Carolina Herrera",0],["CH NEW","Carolina Herrera",0],["CHANEL N°5","",0],["CHARLY RED","Revlon",0],["CHERRY IN THE AIR","Escada",0],["CHIC","Carolina Herrera",0],["CINEMA","Yves Saint Laurent",0],["COCO","Chanel",0],["COCO MADEMOISELLE","",0],["CONTRADICTION","Calvin Klein",0],["COOL WATER","Davidoff",0],["CURIOUS","",0],["D'ISSEY","Issey Miyake",0],["DAISY","",0],["DIAMOND","",0],["DIORISSIMO","Dior",0],["DOLCE GABBANA","",0],["DOLCE VITA","Dior",0],["DONNA KARAN","",0],["DUNE","Dior",0],["EAU DE EDEN","",0],["EAU MY GOLD","Paco Rabane",0],["ECCLAIRE","Lattafa",0],["ECLAT","",0],["EDEN","Cacharel",0],["ELEPHANT","Kenzo",0],["ENVY","Gucci",0],["ERBA PURA","Xerjoff",1],["ESCADA","",0],["ESCAPE","Calvin Klein",0],["ETERNITY","Calvin Klein",0],["ETERNITY MOMENT","",0],["EUPHORIA","",0],["EXTRAVAGANCE","Givenchy",0],["FAME","Paco Rabanne",0],["FAME","Lady Gaga",0],["FAME IN LOVE","",0],["FAN","Fendi",0],["FANNY","MOSCHINO",0],["FANTASY","Britney Spears",0],["FIRST","Van Cleef",0],["FLORA","Gucci",0],["FLOWERBOMB","Viktor & Rolf",0],["GABRIELLE","Chanel",0],["GLAMOUR","Moschino",0],["GLOW","J. Lopez",0],["GOOD GIRL","Carolina Herrera",0],["GOOD GIRL SUPREME","",0],["GUILTY","Gucci",0],["HALLOWEEN","Jesús del Pozo",0],["HIPNOSES","Lancôme",0],["HIPNOTIC POISON","Dior",0],["HOT COUTURE","Givenchy",0],["IDOLE","",0],["IDYLE","",0],["IN2U","",0],["INSOLENSE","",0],["ISLAND KISS","",0],["J'ADORE","Dior",0],["JAIPUR","Boucheron",0],["JEAN PAUL GAULTIER","",0],["JIMMY CHOO","",0],["JOOP!","",0],["JUNGLE","Kenzo",0],["KAYAK","",0],["KENZO","",0],["KENZO AMOR","",0],["KENZO FLOWER","",0],["KENZO FLOWER IN THE AIR","",0],["KENZO FLOWER TAG","",0],["KENZO JEU D' AMORE","",0],["KENZO MADLY","",0],["KENZO SUMMER","",0],["KENZO WORLD","",0],["KHAMRAH QAHWA","",1],["L' ESTASE","Nina Ricci",0],["L'AIR DU TEMPS","N. Ricci",0],["L'EAU PAR KENZO","",0],["L'INTERDIT","",0],["LA PETITE ROBE ROUGE","Guerlain",0],["LA TENTACION DE NINA","",0],["LA VIE EST BELLE","",0],["LA VIE EST BELLE INTENSE","",0],["LADY MILLON","Paco Rabanne",0],["LADY MILLON PRIVE","Paco Rabanne",0],["LAGUNA","Dati",0],["LIGHT BLUE","D&G",0],["LOLA","Marc Jacobs",0],["LOLITA LEMPICKA","",0],["LOU LOU","Cacharel",0],["LOVE BY NINA","Nina Ricci",0],["LUNA","Nina Ricci",0],["MADAME ROCHAS","",0],["MADEMOISELLE","Nina Ricci",0],["MAGIE NOIRE","Lancôme",0],["MAGNIFIQUE","Lancôme",0],["MANIA","Armani",0],["MANIFESTO","",0],["MARRY ME","Lanvin",0],["MIDNIGHT FANTASY","Britney Spears",0],["MIDNIGHT POISON","",0],["MIRACLE","Lancôme",0],["MISS DIOR CHERIE","",0],["MONTANA","",0],["MOON SPARKLE ESCADA","",0],["MOSCHINO TOY 2","",0],["MY WAY","",0],["NARCISO RODRIGUEZ","",0],["NARCISSE","Chloe",0],["NINA","Nina Ricci",0],["NINA PRETY","",0],["NOA","Cacharel",0],["OLYMPEA","Paco Rabanne",0],["OLYMPEA INTENSE","Paco Rabanne",0],["OMNIA CRISTALINE","",0],["ONE","Calvin Klein",1],["ONE SUMMER","Calvin Klein",1],["OPIUM","Yves Saint Laurent",0],["OPIUM BLACK","Yves Saint Laurent",0],["ORGANZA","Givenchy",0],["ORGANZA 2","Givenchy",0],["ORGANZA INDECENSE","",0],["OSCAR DE LA RENTA","",0],["OUI LA VIE EST BELLE","",0],["OXIGEN","Lanvin",0],["PALOMA PICASSO","",0],["PARIS","Yves Saint Laurent",0],["PARIS HILTON","",0],["PEAR","Victoria’s Secret",0],["PLAY","Givenchy",0],["PLEASURE","Estée Lauder",0],["POEME","Lancôme",0],["POISON","Dior",0],["POLO SPORT","Ralph Lauren",0],["PURE","Donna Karan",0],["PURE POISON","",0],["PURE XS","",0],["Q","D&G",0],["QUARTZ","Molyneux",0],["QUEEN OF SEDUCTION","Antonio Banderas",0],["RALPH","Ralph Lauren",0],["RALPH COOL","Ralph Lauren",0],["RALPH HOT","Ralph Lauren",0],["RALPH ROCKS","Ralph Lauren",0],["RED DELICIOUS","Donna Karan",0],["RED DOOR","E. Arden",0],["RICCI RICCI","",0],["ROMANCE","Ralph Lauren",0],["RUSH","Gucci",0],["RUSH II","Gucci",0],["SAMSARA","Guerlain",0],["SCANDAL","Jean Paul Gaultier",0],["SCARLET","",0],["SENSI","Armani",0],["SHAKIRA","",0],["SHALIMAR","",0],["SHOCK","Calvin Klein",0],["SI","Armani",0],["SI INTENSE","",0],["SI PASSIONE","",0],["SO MAGIC","Lancôme",0],["STILL","J.LOPEZ",0],["SUNFLOWER","",0],["TERIAQ","Lattafa",1],["THE ONE","D&G",0],["TOCADE","Rochas",0],["TOMMY","T. Hilfiger",0],["TRESOR","Lancôme",0],["TRESOR IN LOVE","Lancôme",0],["TRESOR LA NUIT","Lancôme",0],["TRESOR MIDNIGHT ROSE","Lancôme",0],["TRUE STARS","",0],["ULTRAVIOLET","Paco Rabanne",0],["VALENTINA","",0],["VERSENCE","",0],["VERY GOOD GIRL","",0],["VERY IRRESISTIBLE","Givenchy",0],["VERY VALENTINO","",0],["VICTORIA'S","Victoria’s Secret",0],["YARA","Lattafa",0],["YBIZA HIPPIE","",0],["YESIAM","",0],["YSATIS","Givenchy",0],["YUM YUM","ARMAF",0]],"Masculinos":[["212","Carolina Herrera",0],["212 HEROES","",0],["212 SEXY","Carolina Herrera",0],["212 VIP","Carolina Herrera",0],["212 VIP BLACK","Carolina Herrera",0],["ALLURE","Chanel",0],["ALLURE SPORT","Chanel",0],["AMBER OUD GOLD","Al Haramain",0],["AMOR AMOR","Cacharel",0],["ANGEL","Thierry Mugler",0],["ANGEL A MEN","Thierry Mugler",0],["ANIMAL","Lyon",0],["AQUA","Carolina Herrera",0],["AQUA DE GIO","Armani",0],["ARABIAN TONKA","",1],["ARMANI CODE ULTIMATE","",0],["ASAD","Lattafa",0],["ATTITUDE","Givenchy",0],["AVENTUS","",0],["AZZARO","",0],["BACCARAT ROUGE","",1],["BAD BOY","Caarolina Herrera",0],["BANG BANG","Mark Jacots",0],["BE","Calvin Klein",1],["BE DELICIOUS","Donna Karan",0],["BIG PONY VERDE","",0],["BLACK CODE","Arman",0],["BLACK XS L'APHRODISIAQUE","",0],["BLUE","Chanel",0],["BLUE JEANS","",0],["BLUE LABEL","Givenchy",0],["BLUE SEDUCTION","Antonio Banderas",0],["BOSS BOTTLED NIGHT","",0],["BOSS BOTTLED UNLIMITED","",0],["BOSS SOUL","Hugo Boss",0],["BULGARY","",0],["BULGARY BLACK","",0],["BURBERRY","",0],["CAROLINA HERRERA","",0],["CH NEW","Carolina Herrera",0],["CH PRIVE","Carolina Herrera",0],["CHESTER ICE","Cannon",0],["CHIC MASC","Carolina Herrera",0],["CK MAN","",0],["COOL WATER","Davidoff",0],["CRISTOBAL BALENCIAGA","",0],["DIOR H SPORT","",0],["DIOR HOME","",0],["DONA KARAN","",0],["DRAKKAR NOIR","Guy Laroche",0],["DUNE","Dior",0],["EAU DE NUIT","Armani",0],["EAU SAUVAGE","Dior",0],["EMPORIO","Armani",0],["ERBA PURA","Xerjoff",1],["ERMENEGILDO ZEGNA","",0],["EROS","Versace",0],["ESCAPE","Calvin Klein",0],["ETERNITY","Armani",0],["EUPHORIA GOLD","Calvin Klein",0],["FAHRENHEIT","Dior",0],["FAHRENHEIT 32","Dior",0],["FAN","Fendi",0],["FERRARI ROJA","",0],["GENTLEMAN","Givenchy",0],["GENTLEMAN ONLY","Givenchy",0],["GENTLEMAN SOCIETY","",0],["GIORGIO","Armani",0],["GIVENCHY POR HOME","",0],["HABANA","Aramis",0],["HORIZON","Guy Larroche",0],["HUGO BOSS","",0],["HUGO JUST DIFFERENT","",0],["HUGO RED","",0],["IN2U","",0],["INMOTION","Hugo Boss",0],["INSENSE","Givenchy",0],["INVICTUS","",0],["INVICTUS INTENSE","",0],["INVICTUS LEGEND","",0],["INVICTUS VICTRY","",0],["ISSEY","Issey Miyake",0],["ISSEY BLUE","Issey Miyake",0],["JAIPUR","Boucheron",0],["JAZZ","",0],["JEAN PAUL GAULTIER","",0],["JOOP!","",0],["JUNGLA MASCULINO","",0],["KENZO","",0],["KENZO AIR","",0],["KENZO HOMME SPORT","",0],["KENZO JUNGLE","",0],["KENZO POWER","",0],["KENZO TIPE","Maderas",0],["KENZO TOKIO","",0],["KEVIN","Cannon",0],["KHAMRAH QAHWA","",1],["KING OF SEDUCTION","Antonio Banderas",0],["L 12 12 AMARILLO","Lacoste",0],["L'EAU PAR KENZO","",0],["LA NUIT DE L'HOMME","Yves Saint Laurent",0],["LE MALE ELIXIR","",0],["LEGEND","Mont Blanc",0],["LIBREMENT","",0],["LOEWE 7","",0],["MANIA","Armani",0],["MEDITERRANEO","Antonio Banderas",0],["MINOTAURO","P. Picasso",0],["MONTANA","",0],["NARCISO RODRIGUEZ","",0],["OLD SPICE","",0],["ONE","Calvin Klein",1],["ONE MILLION COLOGNE","",0],["ONE MILLON","",0],["ONE MILLON INTENSE","",0],["ONE MILLON LUCKY","",0],["ONE MILLON PRIVE","",0],["ONE SUMMER","Calvin Klein",1],["OPIUM","",0],["OUD WOOD","",0],["PACO RABANNE","",0],["PATCHOULY","",0],["PHANTOM","",0],["PI","Givenchy",0],["PLAY","Givenchy",0],["PLEASURE","Estée Lauder",0],["POLO","Ralph Lauren",0],["POLO BLACK","Ralph Lauren",0],["POLO BLUE","Ralph Lauren",0],["POLO DOUBLE BLACK","Ralph Lauren",0],["POLO EXPLORER","Ralph Lauren",0],["POLO RED","",0],["POLO SPORT","Ralph Lauren",0],["PORTINARIS","",0],["PURE HAVANE","Thierry Mugler",0],["PURE XS","Paco Rabanne",0],["ROMANCE","Ralph Lauren",0],["SAUVAGE","",0],["SAUVAGE ELIXIR","",0],["SCANDAL","Jean Paul Gaultier",0],["SEVEN LOEWE","",0],["SILVER SCENT","",0],["STRONGER WITH YOU","Armani",0],["TED LAPIDUS","",0],["TERIAQ","Lattafa",1],["TERRE","",0],["THE BEAT","",0],["THE ICON","",0],["THE MOST WANTED","",0],["THE ONE","D&G",0],["TOMMY","T.Hilfiger",0],["TOY BOY","",0],["TSAR","Van Cleef",0],["ULTRAVIOLET","Paco Rabanne",0],["V.IRRESISTIBLE","Givenchy",0],["VALENTINO UOMO","",0],["WANTED","Azzaro",0],["WINGS","Armani",0],["XERYUS ROUGE","Givenchy",0],["XS","Paco Rabanne",0],["XS BLACK","Paco Rabanne",0],["XS L'EXCES","Paco Rabanne",0]]};
+var cat='Femeninos',q='';
+var list=document.getElementById('fx-list'),inp=document.getElementById('fx-q'),tabs=document.querySelectorAll('.fx-tab');
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function match(it){return !q||norm(it[0]+' '+it[1]).indexOf(q)>-1}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+  tabs.forEach(function(b){var c=b.getAttribute('data-cat');b.setAttribute('aria-pressed',c===cat?'true':'false');b.querySelector('small').textContent=DATA[c].filter(match).length});
+  var items=DATA[cat].filter(match);
+  list.innerHTML=items.length?items.map(function(it){return '<div class="fx-item"><span class="fx-name">'+esc(it[0])+(it[2]?' <span class="fx-u" title="Unisex" aria-label="Unisex">U</span>':'')+'</span>'+(it[1]?'<span class="fx-brand">'+esc(it[1])+'</span>':'')+'</div>'}).join(''):'<p class="fx-empty">No encontramos ese perfume en esta categoría. Probá en otra o consultanos por WhatsApp.</p>';
+  list.scrollTop=0;
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribute('data-cat');render()})});
+inp.addEventListener('input',function(){q=norm(inp.value.trim());render()});
+render();
+})();
+</script>
 </body>
 </html>
