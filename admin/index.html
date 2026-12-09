@@ -166,6 +166,7 @@ td.n{text-align:right;white-space:nowrap;color:var(--acc)}
 .monbtn{display:inline-block;padding:0 4px;border:0;background:transparent;color:var(--acc);font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;white-space:nowrap}
 table.cen th,table.cen td{text-align:center}
 table.cen td.n{text-align:center}
+.resimg{max-height:60vh;overflow:auto;border:1px solid var(--line);background:#fff}.resimg img{display:block;width:100%;height:auto}
 .mhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid rgba(232,211,185,.45);box-shadow:0 0 30px rgba(232,211,185,.07);padding:14px 16px;margin-bottom:12px}
 .mhead b{font:400 48px/1 "Bebas Neue",sans-serif;color:var(--acc);margin-right:10px;vertical-align:middle}
 .mhead span{color:var(--soft);font-size:14px;vertical-align:middle}
@@ -381,7 +382,7 @@ const head=`<div class="tr th"><span>Mes</span><span>Cliente</span><span>Fraganc
 function quickAdd(){
   return `<form class="quick" id="quick" autocomplete="off">
    <button type="button" class="btn pri qtoggle" id="qtoggle">+ Nuevo encargue</button>
-   <label class="f q-cli">Cliente<input name="cliente" list="cliList" placeholder="Nombre" enterkeyhint="next"></label>
+   <label class="f q-cli">Cliente<input name="cliente" placeholder="Nombre" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false"></label>
    <label class="f q-fra">Fragancia<input name="perfume" list="perfList" placeholder="Ej: Good Girl" enterkeyhint="next"></label>
    <div class="f q-gen">F/M<div class="seg" data-seg="genero">${["F","M","U"].map(g=>`<button type="button" data-v="${g}" aria-pressed="${form.genero===g}" title="${GEN[g]}">${g}</button>`).join("")}</div></div>
    <label class="f q-sen">Seña<input name="sena" inputmode="numeric" placeholder="$0"${form.pagado?" disabled":""}></label>
@@ -417,6 +418,56 @@ async function marcarCompra(f,val,btn){
   for(const r of rs)await put("encargues",r.id,{...strip(r),retirado:val},true);
   await pull();toast(val?`✓ ${rs.length} × ${f}: ya en casa`:`${f}: vuelve a la lista`);
 }
+/* ---------- resumen pedido (imagen) ---------- */
+function datosPedido(){
+  const rs=E.filter(r=>!r.retirado),sec={F:{},M:{},U:{},"":{}};
+  rs.forEach(r=>{const g=genOf(r)||genSugerido(r.perfume)||"";const k=keyFra(r);sec[g][k]=(sec[g][k]||0)+1});
+  return{total:rs.length,secciones:[["F","FEMENINO"],["M","MASCULINO"],["U","UNISEX"],["","SIN ESPECIFICAR"]].map(([k,t])=>[t,Object.entries(sec[k]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))]).filter(([,l])=>l.length)};
+}
+function imagenPedido(){
+  const d=datosPedido(),W=720,pad=40,rowH=46,secH=64;
+  const H=pad*2+90+d.secciones.reduce((a,[,l])=>a+secH+l.length*rowH+18,0)+70;
+  const c=document.createElement("canvas"),k=2;c.width=W*k;c.height=H*k;
+  const x=c.getContext("2d");x.scale(k,k);
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  x.fillStyle="#111";x.font="700 30px Inter, Arial, sans-serif";x.textBaseline="middle";
+  x.fillText("Pedido VO Perfumes",pad,pad+18);
+  const f=new Date();x.font="400 18px Inter, Arial, sans-serif";x.fillStyle="#666";
+  x.fillText(pad2(f.getDate())+"/"+pad2(f.getMonth()+1)+"/"+f.getFullYear()+"  ·  "+d.total+(d.total===1?" perfume":" perfumes"),pad,pad+56);
+  let y=pad+100;
+  for(const[t,l]of d.secciones){
+    x.fillStyle="#f3ece4";x.fillRect(pad,y,W-pad*2,secH-14);
+    x.fillStyle="#111";x.font="700 22px Inter, Arial, sans-serif";x.fillText(t,pad+16,y+(secH-14)/2);
+    const n=l.reduce((a,[,q])=>a+q,0);x.textAlign="right";x.fillText(String(n),W-pad-16,y+(secH-14)/2);x.textAlign="left";
+    y+=secH;
+    for(const[name,q]of l){
+      x.fillStyle="#222";x.font="500 22px Inter, Arial, sans-serif";
+      let nm=name;while(x.measureText(nm).width>W-pad*2-110&&nm.length>3)nm=nm.slice(0,-2)+"…";
+      x.fillText(nm,pad+16,y+rowH/2-6);
+      x.font="700 24px Inter, Arial, sans-serif";x.textAlign="right";x.fillText(String(q),W-pad-16,y+rowH/2-6);x.textAlign="left";
+      x.strokeStyle="#e6e6e6";x.lineWidth=1;x.beginPath();x.moveTo(pad,y+rowH-6);x.lineTo(W-pad,y+rowH-6);x.stroke();
+      y+=rowH;
+    }
+    y+=18;
+  }
+  x.fillStyle="#111";x.font="700 24px Inter, Arial, sans-serif";x.fillText("TOTAL",pad+16,y+24);
+  x.textAlign="right";x.fillText(String(d.total),W-pad-16,y+24);x.textAlign="left";
+  return c;
+}
+const pad2=n=>String(n).padStart(2,"0");
+function dlgResumen(){
+  const d=datosPedido();
+  if(!d.total){toast("No hay encargues para pedir: todos están retirados");return}
+  const c=imagenPedido(),url=c.toDataURL("image/png");
+  openDlg(`<h2 id="dlgT">Resumen pedido</h2><p class="st" style="margin:-8px 0 12px">Encargues que todavía no retiraste, separados en femeninos y masculinos.</p>
+   <div class="resimg"><img src="${url}" alt="Resumen del pedido"></div>
+   <div class="dacts"><button type="button" class="btn" id="cancel">Cerrar</button><a class="btn" id="descargarRes" href="${url}" download="pedido-vo-${today()}.png">Descargar</a><button type="button" class="btn pri" id="compartirRes">Compartir</button></div>`);
+  $("#compartirRes").onclick=()=>c.toBlob(async b=>{
+    const file=new File([b],"pedido-vo-"+today()+".png",{type:"image/png"});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"Pedido VO"});else{$("#descargarRes").click();toast("Imagen descargada")}}
+    catch(e){if(e&&e.name!=="AbortError")toast("No se pudo compartir; usá Descargar")}
+  },"image/png");
+}
 function vPlanilla(kind){
   const src=kind==="e"?E:V,list=filtrar(src);
   const titulo=kind==="e"?"Encargues":"Ventas";
@@ -426,7 +477,7 @@ function vPlanilla(kind){
   const resumenV=kind==="v"&&list.length?`<p class="st" style="margin:0 0 10px">${list.length} ${list.length===1?"venta":"ventas"} · ${list.filter(r=>!r.pagado).length?list.filter(r=>!r.pagado).length+" sin pagar completo · falta "+money(list.reduce((a,r)=>a+falta(r),0)):"todo cobrado"}</p>`:"";
   return `${kind==="e"?quickAdd():""}
   <div class="tools"><h2>${titulo}</h2><input class="srch" id="q" type="search" placeholder="Buscar cliente o fragancia" value="${esc(q)}" aria-label="Buscar">
-   ${kind==="e"?`<button class="btn" id="pegar">Pegar desde Excel</button>${ultimaCarga()?`<button class="btn del" id="deshacer">Deshacer última carga (${ultimaCarga().n})</button>`:""}`:""}</div>
+   ${kind==="e"?`<button class="btn pri" id="resumenPedido">Resumen pedido</button><button class="btn" id="pegar">Pegar desde Excel</button>${ultimaCarga()?`<button class="btn del" id="deshacer">Deshacer última carga (${ultimaCarga().n})</button>`:""}`:""}</div>
   ${chipsMes(src)}${resumenV}
   ${list.length?`<div class="tbl">${head}${list.map(r=>rowHtml(r,kind)).join("")}</div>`:empty(...vacio)}`;
 }
@@ -541,7 +592,7 @@ function dlgEdit(id){
   const[col,r]=findAny(id);if(!r)return;
   const g=genOf(r);
   openDlg(`<h2 id="dlgT">Editar</h2><form id="fEdit" data-id="${esc(id)}" data-col="${col}" autocomplete="off"><div class="fg">
-   <label class="f">Cliente<input name="cliente" list="cliList" value="${esc(r.cliente||"")}"></label>
+   <label class="f">Cliente<input name="cliente" autocomplete="off" value="${esc(r.cliente||"")}"></label>
    <label class="f">Fragancia<input name="perfume" list="perfList" value="${esc(r.perfume||"")}"></label>
    <div class="f">F/M<div class="seg" data-seg="genero">${["F","M","U"].map(x=>`<button type="button" data-v="${x}" aria-pressed="${g===x}">${GEN[x]}</button>`).join("")}</div></div>
    <label class="f">Mes<input name="mes" type="month" value="${esc(mesDe(r))}"></label>
@@ -650,6 +701,7 @@ $("#view").addEventListener("click",async e=>{
   const cp=e.target.closest("[data-compre]");if(cp){marcarCompra(cp.dataset.compre,true,cp);return}
   const nc=e.target.closest("[data-nocompre]");if(nc){marcarCompra(nc.dataset.nocompre,false,nc);return}
   if(e.target.id==="copiarLista"){try{await navigator.clipboard.writeText(listaTexto());toast("Lista copiada")}catch(x){toast("No se pudo copiar")}return}
+  if(e.target.id==="resumenPedido"){dlgResumen();return}
   if(e.target.id==="pegar"){dlgPegar();return}
   if(e.target.id==="deshacer"){const u=ultimaCarga();if(!u)return;const b=e.target;
     if(!b.dataset.sure){b.dataset.sure="1";b.textContent=`¿Borrar las ${u.n} filas de la última carga? Tocá de nuevo`;return}
