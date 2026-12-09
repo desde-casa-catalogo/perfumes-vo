@@ -25,7 +25,7 @@ h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
 /* neón */
 .tube{position:absolute;width:2px;border-radius:2px;background:linear-gradient(#fff8ea,#f1ddb8);
  box-shadow:0 0 3px #fff4dc,0 0 8px #f3dfb8,0 0 18px #e6c48e,0 0 38px rgba(230,196,142,.55);animation:pulse 4.5s ease-in-out infinite}
@@ -126,9 +126,9 @@ td.n{text-align:right;white-space:nowrap;color:var(--acc)}
 /* carga rápida */
 .quick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:end;background:var(--card);border:1px solid rgba(232,211,185,.35);box-shadow:0 0 30px rgba(232,211,185,.05);border-radius:2px;padding:14px;margin-bottom:26px}
 .quick input{min-height:46px}
-.q-cli{grid-column:span 3}.q-fra{grid-column:span 4}.q-gen{grid-column:span 2}.q-sen{grid-column:span 2}.q-tot{grid-column:span 1;min-width:120px}.q-med{grid-column:span 4}.q-obs{grid-column:span 6}.q-add{grid-column:span 2}
-@media(max-width:1100px){.quick{grid-template-columns:repeat(6,minmax(0,1fr))}.q-cli,.q-fra{grid-column:span 3}.q-gen{grid-column:span 2}.q-sen{grid-column:span 2}.q-tot{grid-column:span 2}.q-med{grid-column:span 6}.q-obs{grid-column:span 4}.q-add{grid-column:span 2}}
-@media(max-width:560px){.q-cli,.q-fra{grid-column:span 6}.q-gen{grid-column:span 3}.q-sen{grid-column:span 3}.q-tot{grid-column:span 6}.q-obs,.q-add{grid-column:span 6}}
+.q-cli{grid-column:span 3}.q-fra{grid-column:span 3}.q-gen{grid-column:span 2}.q-sen{grid-column:span 2}.q-tot{grid-column:span 2}.q-med{grid-column:span 8}.q-add{grid-column:span 4}
+@media(max-width:1100px){.quick{grid-template-columns:repeat(6,minmax(0,1fr))}.q-cli,.q-fra{grid-column:span 3}.q-gen{grid-column:span 2}.q-sen{grid-column:span 2}.q-tot{grid-column:span 2}.q-med{grid-column:span 4}.q-add{grid-column:span 2}}
+@media(max-width:560px){.q-cli,.q-fra{grid-column:span 6}.q-gen{grid-column:span 3}.q-sen{grid-column:span 3}.q-tot{grid-column:span 6}.q-med,.q-add{grid-column:span 6}}
 .q-add{min-height:46px;justify-content:center}
 .seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;min-height:46px;background:var(--card2)}
 .seg button{flex:1 1 0;min-width:44px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--body);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:none;padding:0 10px;white-space:nowrap}
@@ -146,30 +146,57 @@ td.n{text-align:right;white-space:nowrap;color:var(--acc)}
 .tick.w{grid-column:1/-1}
 .c-ent .tick em{display:none}
 /* planilla */
-.tbl{border:1px solid var(--line);background:var(--card)}
-.tr{display:grid;grid-template-columns:7em minmax(0,1.1fr) minmax(0,1.3fr) 3em 9.5em 7.5em 7.5em minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px 12px;border-top:1px solid var(--line);font-size:15px}
+.tbl{border:1px solid var(--line);background:var(--card);overflow-x:auto}
+.tbl .tr{min-width:1130px}
+.tr{display:grid;grid-template-columns:80px minmax(130px,1.5fr) minmax(160px,1.8fr) 44px 108px 100px 76px 96px 80px 92px 40px;gap:10px;align-items:center;justify-items:center;text-align:center;padding:6px 14px;border-top:1px solid var(--line);font-size:15px}
 .tr:first-child{border-top:0}
-.tr.th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:12px;background:rgba(255,255,255,.02)}
+.tr.th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:12px 14px;background:rgba(255,255,255,.02)}
 .c-mes{text-transform:capitalize;color:var(--soft)}
+.c-cli,.c-fra{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .c-cli{color:var(--ink);font-weight:600;text-transform:uppercase}
 .c-fra{color:var(--ink);text-transform:uppercase}
 .c-med,.c-obs{color:var(--soft);font-size:14px}
 .gen{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:2px;font-size:13px;font-weight:700;border:1px solid currentColor}
 .g-F{color:#f0b8c8}.g-M{color:#a9c7e8}.g-U{color:var(--acc)}
-.pagbtn{min-height:38px;padding:0 10px;border-radius:2px;border:1px solid currentColor;background:transparent;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:100%}
+.pagbtn{min-height:38px;padding:0 10px;border-radius:2px;border:1px solid currentColor;background:transparent;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:136px}
 .pagbtn.t-ok{background:rgba(159,211,176,.1)}
-.icon{width:40px;height:40px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--soft);font-size:16px}
+.precio{display:flex;flex-wrap:wrap;gap:10px;align-items:end;max-width:720px}.precio .f{flex:1 1 200px}.precio input{font-size:22px!important}.precio .btn{min-height:46px}
+.monbtn{display:inline-block;padding:0 4px;border:0;background:transparent;color:var(--acc);font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;white-space:nowrap}
+table.cen th,table.cen td{text-align:center}
+table.cen td.n{text-align:center}
+tr.tot td{font-weight:700;color:var(--acc);background:rgba(232,211,185,.05)}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:860px){.acards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;color:var(--body);min-height:120px;display:flex;flex-direction:column;gap:6px}
+.acard span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.acard b{font:400 clamp(30px,5vw,42px)/1 "Bebas Neue",sans-serif;letter-spacing:.04em;color:var(--acc)}
+.acard em{font-style:normal;font-size:13px;color:var(--soft)}
+.acard:hover{border-color:rgba(232,211,185,.45)}
+.acard[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 30px rgba(232,211,185,.12);background:linear-gradient(180deg,rgba(232,211,185,.08),var(--card))}
+.acard[aria-pressed=true] span{color:var(--acc)}
+.adet{margin-bottom:10px}.adet h3{font-size:26px;margin-bottom:12px}
+.perfs summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}
+.perfs summary::before{content:"▸";color:var(--acc)}.perfs[open] summary::before{content:"▾"}
+.senbtn{min-height:38px;min-width:96px;padding:0 10px;border:1px dashed rgba(232,211,185,.35);border-radius:2px;background:transparent;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.senbtn.off{color:var(--off);border-color:var(--line)}
+.tick.ok i{border-color:rgba(159,211,176,.6)}
+.tick.ok input:checked+i{background:var(--ok);border-color:var(--ok);box-shadow:0 0 14px rgba(159,211,176,.45)}
+.c-pag .tick em,.c-ret .tick em{display:none}
+.tick.ret i{border-color:rgba(169,199,232,.6)}
+.tick.ret input:checked+i{background:#a9c7e8;border-color:#a9c7e8;box-shadow:0 0 14px rgba(169,199,232,.45)}
+.icon{width:38px;height:38px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--soft);font-size:16px}
 .icon:hover{color:var(--acc);border-color:rgba(232,211,185,.5)}
 @media(max-width:860px){
  .tr.th{display:none}
- .tr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"cli cli ent" "fra fra ent" "pag med ed" "obs obs obs";gap:4px 12px;padding:14px}
+ .tbl .tr{min-width:0}
+ .tr{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"cli cli cli ent" "fra fra fra ret" "mon sen pag pag" "med med med ed";justify-items:start;text-align:left;gap:4px 12px;padding:14px}
  .c-cli{grid-area:cli;font-size:16px}.c-fra{grid-area:fra}
- .c-ent{grid-area:ent;justify-self:end}.c-ent .tick em{display:inline;font-size:12px;color:var(--soft)}
- .c-pag{grid-area:pag;display:flex;gap:10px;align-items:center;margin-top:6px}
- .c-pag .pagbtn{width:auto}
- .c-ed{grid-area:ed;justify-self:end;margin-top:6px}
- .c-obs{grid-area:obs}.c-obs:empty{display:none}
- .c-med{grid-area:med;margin-top:6px;font-size:13px}.c-mes,.c-gen{display:none}
+ .c-ent{grid-area:ent;justify-self:end}.c-ret{grid-area:ret;justify-self:end}.c-ent .tick em,.c-ret .tick em{display:inline;font-size:12px;color:var(--soft)}
+ .c-pag{grid-area:pag;margin-top:6px}.c-pag .tick em{display:inline;font-size:12px;color:var(--soft)}
+ .c-sen{grid-area:sen;margin-top:6px}
+ .c-ed{grid-area:ed;justify-self:end;align-self:center}
+ .senbtn{min-width:80px}
+ .c-mon{grid-area:mon;margin-top:6px}.c-med{grid-area:med;font-size:13px}.c-med:empty{display:none}.c-mes,.c-gen{display:none}
  .c-fra::after{content:attr(data-x)}
 }
 .bigbtns{display:grid;gap:8px}
@@ -190,8 +217,7 @@ td.n{text-align:right;white-space:nowrap;color:var(--acc)}
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button class="tab" role="tab" data-t="encargues">Encargues</button>
     <button class="tab" role="tab" data-t="ventas">Ventas</button>
-    <button class="tab" role="tab" data-t="resumen">Resumen</button>
-    <button class="tab" role="tab" data-t="perfumes">Perfumes y precios</button>
+    <button class="tab" role="tab" data-t="admin">Admin</button>
   </nav>
   <span class="st" id="st">Conectando…</span>
   <button class="btn" id="logout" style="flex:none;min-height:36px;padding:0 10px">Salir</button>
@@ -234,14 +260,14 @@ const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""
 const mesDe=r=>(r.mes||r.fecha||"").slice(0,7);
 const mesTxt=m=>{if(!/^\d{4}-\d\d$/.test(m||""))return"—";const[y,mm]=m.split("-");return MESES[+mm-1]+(y!==today().slice(0,4)?" "+y.slice(2):"")};
 const thisYm=()=>today().slice(0,7);
-const MEDIOS=["Transferencia","Efectivo","Cuotas"];
+const MEDIOS=["Transferencia","Efectivo","Tarjeta"];
 const GEN={F:"Femenino",M:"Masculino",U:"Unisex"};
 const genOf=r=>r.genero==="F"||r.genero==="Femenino"?"F":r.genero==="M"||r.genero==="Masculino"?"M":r.genero==="U"||r.genero==="Unisex"?"U":"";
 const newId=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
 const strip=o=>{const c={...o};delete c.id;return c};
 
 let tab="encargues",mesF="Todos",q="";
-let E=[],V=[],P=[],PRE={contado:35000,c3:45000,c6:51000};
+let E=[],V=[],P=[],PRE={contado:35000,c3:45000,c6:51000,costo:0};
 let form={medio:"Transferencia",genero:"",pagado:false};
 
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)}
@@ -267,20 +293,23 @@ async function del(col,id,quiet){
 
 /* ---------- pagos ---------- */
 const totalDe=r=>num(r.total)||PRE.contado;
+const costoDe=r=>r.costo!=null&&r.costo!==""?num(r.costo):PRE.costo;
 const pagoTxt=r=>r.pagado?"Pagado":num(r.sena)>0?"Seña "+money(r.sena):"Sin pago";
 const pagoCls=r=>r.pagado?"t-ok":num(r.sena)>0?"t-acc":"t-warn";
 const falta=r=>r.pagado?0:Math.max(0,totalDe(r)-num(r.sena));
 
 /* ---------- resumen arriba ---------- */
+const mesVenta=v=>(v.entregadoEl||v.mes||v.fecha||"").slice(0,7);
 function kpis(){
-  const m=thisYm(),vm=V.filter(v=>(v.entregadoEl||mesDe(v)).slice(0,7)===m);
+  const m=thisYm(),vm=V.filter(v=>mesVenta(v)===m);
+  const sum=a=>a.reduce((t,r)=>t+totalDe(r),0);
   const sinPagar=[...E,...V].filter(r=>!r.pagado);
   const debe=sinPagar.reduce((a,r)=>a+falta(r),0);
   const senas=E.filter(r=>!r.pagado).reduce((a,r)=>a+num(r.sena),0);
   $("#kpis").innerHTML=`
-   <div class="k"><span>Encargues pendientes</span><b>${E.length}</b><em>${E.filter(r=>!r.pagado&&!num(r.sena)).length} sin seña</em></div>
-   <div class="k"><span>Entregados en ${MESES[new Date().getMonth()]}</span><b>${vm.length}</b><em>${vm.length===1?"perfume":"perfumes"}</em></div>
-   <div class="k"><span>Señas cobradas</span><b>${money(senas)}</b><em>De encargues pendientes</em></div>
+   <div class="k"><span>Vendido en ${MESES[new Date().getMonth()]}</span><b>${money(sum(vm))}</b><em>${vm.length} ${vm.length===1?"perfume entregado":"perfumes entregados"}</em></div>
+   <div class="k"><span>Vendido en total</span><b>${money(sum(V))}</b><em>${V.length} ${V.length===1?"venta":"ventas"}</em></div>
+   <div class="k"><span>Señas cobradas</span><b>${money(senas)}</b><em>${E.length} ${E.length===1?"encargue pendiente":"encargues pendientes"}</em></div>
    <div class="k"><span>Falta cobrar</span><b>${money(debe)}</b><em>${sinPagar.length} sin pagar completo</em></div>`;
 }
 
@@ -302,14 +331,16 @@ function rowHtml(r,kind){
    <span class="c-cli">${esc(r.cliente||"—")}</span>
    <span class="c-fra">${esc(r.perfume||"—")}</span>
    <span class="c-gen">${g?`<i class="gen g-${g}">${g}</i>`:""}</span>
-   <span class="c-pag"><button class="pagbtn ${pagoCls(r)}" data-pago="${esc(r.id)}" aria-label="Cambiar pago">${esc(pagoTxt(r))}</button></span>
+   <span class="c-mon"><span class="monbtn">${money(totalDe(r))}</span></span>
+   <span class="c-sen"><button class="senbtn${r.pagado?" off":""}" data-pago="${esc(r.id)}" aria-label="Cambiar seña">${num(r.sena)>0?money(r.sena):"—"}</button></span>
+   <span class="c-pag"><label class="tick ok"><input type="checkbox" data-pag="${esc(r.id)}"${r.pagado?" checked":""} aria-label="Pagado"><i></i><em>Pagado</em></label></span>
    <span class="c-med">${esc(r.medio||"")}</span>
+   <span class="c-ret"><label class="tick ret"><input type="checkbox" data-ret="${esc(r.id)}"${r.retirado||kind==="v"?" checked":""} aria-label="Retirado"><i></i><em>Retirado</em></label></span>
    <span class="c-ent"><label class="tick"><input type="checkbox" data-ent="${esc(r.id)}"${kind==="v"?" checked":""} aria-label="Entregado"><i></i><em>Entregado</em></label></span>
-   <span class="c-obs">${esc(r.obs||r.notas||"")}</span>
    <span class="c-ed"><button class="icon" data-ed="${esc(r.id)}" aria-label="Editar">✎</button></span>
   </div>`;
 }
-const head=`<div class="tr th"><span>Mes</span><span>Cliente</span><span>Fragancia</span><span>F/M</span><span>Pago</span><span>Medio</span><span>Entregado</span><span>Observaciones</span><span></span></div>`;
+const head=`<div class="tr th"><span>Mes</span><span>Cliente</span><span>Fragancia</span><span>F/M</span><span>Monto</span><span>Seña</span><span>Pagado</span><span>Medio</span><span>Retirado</span><span>Entregado</span><span></span></div>`;
 
 function quickAdd(){
   return `<form class="quick" id="quick" autocomplete="off">
@@ -317,9 +348,8 @@ function quickAdd(){
    <label class="f q-fra">Fragancia<input name="perfume" list="perfList" placeholder="Ej: Good Girl" enterkeyhint="next"></label>
    <div class="f q-gen">F/M<div class="seg" data-seg="genero">${["F","M","U"].map(g=>`<button type="button" data-v="${g}" aria-pressed="${form.genero===g}" title="${GEN[g]}">${g}</button>`).join("")}</div></div>
    <label class="f q-sen">Seña<input name="sena" inputmode="numeric" placeholder="$0"${form.pagado?" disabled":""}></label>
-   <div class="f q-tot">&nbsp;<label class="tick sm"><input type="checkbox" name="pagado"${form.pagado?" checked":""}><i></i><em>Pagó todo</em></label></div>
+   <div class="f q-tot">&nbsp;<label class="tick sm ok"><input type="checkbox" name="pagado"${form.pagado?" checked":""}><i></i><em>Pagó todo</em></label></div>
    <div class="f q-med">Medio de pago<div class="seg" data-seg="medio">${MEDIOS.map(m=>`<button type="button" data-v="${m}" aria-pressed="${form.medio===m}">${m==="Transferencia"?"Transf.":m}</button>`).join("")}</div></div>
-   <label class="f q-obs">Observaciones<input name="obs" placeholder="Opcional" enterkeyhint="done"></label>
    <button class="btn pri q-add" type="submit">+ Agregar</button>
   </form>`;
 }
@@ -339,47 +369,51 @@ function vPlanilla(kind){
 }
 
 /* ---------- resumen ---------- */
-function vResumen(){
-  if(!V.length&&!E.length)return empty("Todavía no hay datos","Cuando cargues encargues, acá ves cómo va cada mes y qué fragancias salen más.");
-  const by={};V.forEach(v=>{const m=mesDe(v);if(m)by[m]=(by[m]||0)+1});
-  const ms=Object.keys(by).sort().reverse().slice(0,12),max=Math.max(1,...ms.map(m=>by[m]));
-  const cnt=(arr)=>{const o={};arr.forEach(r=>{const k=(r.perfume||"").trim().toUpperCase();if(k)o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
-  const tops=cnt([...V,...E]).slice(0,10),pend=cnt(E);
-  const tabla=(rows,h)=>rows.length?`<table><thead><tr><th>${h}</th><th style="text-align:right">Cant.</th></tr></thead><tbody>${rows.map(([p,n])=>`<tr><td>${esc(p)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table>`:`<p class="st">Nada por ahora.</p>`;
-  const deudores=[...E,...V].filter(r=>!r.pagado);
-  return `<div class="tools"><h2>Resumen</h2></div>
-  <div class="sect" style="margin-top:0"><h3>Para pedir al proveedor</h3><p class="st" style="margin:-4px 0 10px">Encargues sin entregar.</p>${tabla(pend,"Fragancia")}</div>
-  <div class="sect"><h3>Quién debe</h3>${deudores.length?`<table><thead><tr><th>Cliente</th><th>Fragancia</th><th style="text-align:right">Falta</th></tr></thead><tbody>${deudores.map(r=>`<tr><td>${esc(r.cliente)}</td><td>${esc(r.perfume)}</td><td class="n">${money(falta(r))}</td></tr>`).join("")}</tbody></table>`:`<p class="st">Nadie debe nada.</p>`}</div>
-  <div class="sect"><h3>Entregados por mes</h3>${ms.length?`<div class="months">${ms.map(m=>`<div class="mrow"><span>${esc(mesTxt(m))}</span><div class="mbar"><i style="width:${(by[m]/max*100).toFixed(1)}%"></i></div><span style="white-space:nowrap">${by[m]}</span></div>`).join("")}</div>`:`<p class="st">Sin entregas todavía.</p>`}</div>
-  <div class="sect"><h3>Fragancias más pedidas</h3>${tabla(tops,"Fragancia")}</div>`;
-}
-
-/* ---------- perfumes y precios ---------- */
-function vPerfumes(){
+let adminSel="vendido";
+function vAdmin(){
+  const by={};V.forEach(v=>{const m=mesVenta(v);if(!m)return;(by[m]=by[m]||{n:0,t:0,c:0,g:0});by[m].n++;by[m].t+=totalDe(v);by[m].c+=v.pagado?totalDe(v):num(v.sena);by[m].g+=totalDe(v)-costoDe(v)});
+  const ms=Object.keys(by).sort().reverse();
+  const ganancia=V.reduce((a,r)=>a+totalDe(r)-costoDe(r),0),hayCosto=PRE.costo>0||V.some(r=>num(r.costo)>0);
   const t=norm(q);
   const list=P.filter(p=>!t||norm([p.nombre,p.marca].join(" ")).includes(t)).sort((a,b)=>norm(a.nombre).localeCompare(norm(b.nombre)));
-  return `<div class="tools"><h2>Precios</h2></div>
-  <div class="prices">
-   <label class="f">Efectivo / transferencia<input id="pr-contado" inputmode="numeric" value="${esc(PRE.contado)}"></label>
-   <label class="f">3 cuotas (total)<input id="pr-c3" inputmode="numeric" value="${esc(PRE.c3)}"></label>
-   <label class="f">6 cuotas (total)<input id="pr-c6" inputmode="numeric" value="${esc(PRE.c6)}"></label>
-  </div>
-  <div class="dacts" style="justify-content:flex-start"><button class="btn pri" id="savePre">Guardar precios</button><span class="st" style="align-self:center">Se usan para calcular cuánto falta cobrar.</span></div>
-  <div class="sect"><div class="tools"><h3 style="margin:0 auto 0 0">Fragancias · ${P.length}</h3><input class="srch" id="q" type="search" placeholder="Buscar fragancia" value="${esc(q)}" aria-label="Buscar"><button class="btn pri" id="addPerf">+ Nueva</button></div>
-  <p class="st" style="margin:-4px 0 12px">Las que cargues acá se sugieren al escribir un encargue, y después van a aparecer en la página de clientas.</p>
+  const vendido=V.reduce((a,r)=>a+totalDe(r),0);
+  const deben=[...E,...V].filter(r=>!r.pagado),debe=deben.reduce((a,r)=>a+falta(r),0);
+  const aRetirar=E.filter(r=>!r.retirado);
+  const agrup={};aRetirar.forEach(r=>{const k=(r.perfume||"Sin fragancia").trim().toUpperCase();agrup[k]=(agrup[k]||0)+1});
+  const cards=[
+   ["vendido","Cuánto vendí",money(vendido),hayCosto?`Ganancia ${money(ganancia)} · ${V.length} ${V.length===1?"venta":"ventas"}`:`${V.length} ${V.length===1?"venta":"ventas"} en total`],
+   ["cobrar","Cuánto falta cobrar",money(debe),`${deben.length} ${deben.length===1?"persona":"personas"} sin pagar completo`],
+   ["entregar","Me faltan entregar",String(E.length),`${E.filter(r=>r.retirado).length} ya en casa · ${aRetirar.length} sin retirar`],
+   ["retirar","Para retirar al mayorista",String(aRetirar.length),`${Object.keys(agrup).length} ${Object.keys(agrup).length===1?"fragancia":"fragancias"} distintas`]];
+  const fila=(r,extra)=>`<tr><td>${esc(r.cliente||"—")}</td><td>${esc(r.perfume||"—")}</td>${extra}</tr>`;
+  let det="";
+  if(adminSel==="vendido")det=`<h3>Ventas por mes</h3>${ms.length?`<table class="cen"><thead><tr><th>Mes</th><th>Perfumes</th><th>Vendido</th><th>Cobrado</th>${hayCosto?"<th>Ganancia</th>":""}</tr></thead><tbody>${ms.map(m=>`<tr><td style="text-transform:capitalize">${esc(mesTxt(m))}</td><td>${by[m].n}</td><td class="n">${money(by[m].t)}</td><td class="n">${money(by[m].c)}</td>${hayCosto?`<td class="n" style="color:var(--ok)">${money(by[m].g)}</td>`:""}</tr>`).join("")}<tr class="tot"><td>Total</td><td>${V.length}</td><td class="n">${money(vendido)}</td><td class="n">${money(ms.reduce((a,m)=>a+by[m].c,0))}</td>${hayCosto?`<td class="n">${money(ganancia)}</td>`:""}</tr></tbody></table>${hayCosto?"":`<p class="st" style="margin-top:8px">Cargá el costo abajo y acá vas a ver también tu ganancia.</p>`}`:`<p class="st">Todavía no hay ventas. Se suman cuando tildás «Entregado».</p>`}`;
+  if(adminSel==="cobrar")det=`<h3>Quién debe</h3>${deben.length?`<table class="cen"><thead><tr><th>Cliente</th><th>Fragancia</th><th>Monto</th><th>Seña</th><th>Falta</th></tr></thead><tbody>${deben.map(r=>fila(r,`<td class="n">${money(totalDe(r))}</td><td class="n">${num(r.sena)?money(r.sena):"—"}</td><td class="n">${money(falta(r))}</td>`)).join("")}<tr class="tot"><td colspan="4">Total</td><td class="n">${money(debe)}</td></tr></tbody></table>`:`<p class="st">Nadie debe nada. 🎉</p>`}`;
+  if(adminSel==="entregar")det=`<h3>Encargues sin entregar</h3>${E.length?`<table class="cen"><thead><tr><th>Cliente</th><th>Fragancia</th><th>¿En casa?</th><th>Pagado</th></tr></thead><tbody>${[...E].sort((a,b)=>(b.retirado?1:0)-(a.retirado?1:0)).map(r=>fila(r,`<td>${r.retirado?'<span class="tag t-ok">Sí, retirado</span>':'<span class="tag t-warn">Falta retirar</span>'}</td><td>${r.pagado?"Sí":"Falta "+money(falta(r))}</td>`)).join("")}</tbody></table>`:`<p class="st">No tenés nada para entregar.</p>`}`;
+  if(adminSel==="retirar")det=`<h3>Lista para el mayorista</h3>${aRetirar.length?`<table class="cen"><thead><tr><th>Fragancia</th><th>Cantidad</th><th>Para</th></tr></thead><tbody>${Object.entries(agrup).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([f,n])=>`<tr><td>${esc(f)}</td><td class="n">${n}</td><td>${esc(aRetirar.filter(r=>(r.perfume||"Sin fragancia").trim().toUpperCase()===f).map(r=>r.cliente||"—").join(", "))}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td class="n">${aRetirar.length}</td><td></td></tr></tbody></table>`:`<p class="st">No hay nada para retirar.</p>`}`;
+  return `<div class="tools"><h2>Admin</h2></div>
+  <div class="acards">${cards.map(([k,l,v,e])=>`<button class="acard" data-asel="${k}" aria-pressed="${adminSel===k}"><span>${l}</span><b>${esc(v)}</b><em>${esc(e)}</em></button>`).join("")}</div>
+  <div class="adet">${det}</div>
+  <div class="sect"><h3>Precio</h3>
+  <form class="precio" id="fPrecio"><label class="f">Costo<input id="pr-costo" inputmode="numeric" value="${esc(PRE.costo?money(PRE.costo):"")}" placeholder="Lo que pagás al mayorista"></label><label class="f">Venta<input id="pr-contado" inputmode="numeric" value="${esc(money(PRE.contado))}"></label>
+   <button class="btn pri" type="submit">Guardar</button></form>
+  <p class="st" style="margin:8px 0 0">${PRE.costo?`Ganás <b style="color:var(--ok)">${money(PRE.contado-PRE.costo)}</b> por perfume. `:""}La venta es lo que vos recibís por cada perfume, pague como pague. Si cambiás el costo o la venta, se aplica <b>desde ahora</b>: lo que ya está cargado mantiene su precio.</p></div>
+  <details class="sect perfs"${P.length?"":" open"}><summary><h3 style="display:inline">Fragancias de la página · ${P.length}</h3></summary>
+  <p class="st" style="margin:8px 0 12px">Las que cargues acá se sugieren al escribir un encargue, y después van a aparecer en la página de clientas.</p>
+  <div class="tools"><input class="srch" id="q" type="search" placeholder="Buscar fragancia" value="${esc(q)}" aria-label="Buscar"><button class="btn pri" id="addPerf">+ Nueva</button></div>
   <div class="list">${list.length?list.map(p=>`<article class="row"><div><h3>${esc(p.nombre)}</h3><div class="who">${esc([p.marca,GEN[genOf(p)]].filter(Boolean).join(" · "))}</div></div>
    <div class="amt"><span class="tag ${p.disponible===false?"t-off":"t-ok"}">${p.disponible===false?"No disponible":"Disponible"}</span></div>
-   <div class="acts"><button class="btn" data-perf="${esc(p.id)}">Editar</button></div></article>`).join(""):empty(P.length?"No encontramos esa fragancia":"Todavía no cargaste fragancias","Tocá «+ Nueva» para agregar la primera.")}</div></div>`;
+   <div class="acts"><button class="btn" data-perf="${esc(p.id)}">Editar</button></div></article>`).join(""):empty(P.length?"No encontramos esa fragancia":"Todavía no cargaste fragancias","Tocá «+ Nueva» para agregar la primera.")}</div></details>`;
 }
 const empty=(h,p)=>`<div class="empty"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
 
 /* ---------- render ---------- */
 function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
-  kpis();
+  kpis();$("#kpis").style.display=tab==="admin"?"none":"";
   const a=document.activeElement,keep=a&&a.closest&&a.closest("#quick")?null:(a&&a.id==="q"?{pos:a.selectionStart}:null);
   if(a&&a.closest&&a.closest("#quick"))return renderKeepQuick();
-  $("#view").innerHTML=tab==="encargues"?vPlanilla("e"):tab==="ventas"?vPlanilla("v"):tab==="resumen"?vResumen():vPerfumes();
+  $("#view").innerHTML=tab==="encargues"?vPlanilla("e"):tab==="ventas"?vPlanilla("v"):vAdmin();
   if(keep){const i=$("#q");if(i){i.focus();try{i.setSelectionRange(keep.pos,keep.pos)}catch(e){}}}
   lists();
 }
@@ -405,7 +439,7 @@ function genSugerido(fr){
 /* ---------- acciones de la planilla ---------- */
 async function entregar(id){
   const r=E.find(x=>x.id===id);if(!r)return;
-  const ok=await put("ventas",id,{...strip(r),entregadoEl:today()},true);
+  const ok=await put("ventas",id,{...strip(r),total:totalDe(r),entregadoEl:today()},true);
   if(ok&&await del("encargues",id,true)){await pull();toast("✓ Entregado: pasó a Ventas")}else await pull();
 }
 async function devolver(id){
@@ -423,15 +457,14 @@ function closeForm(){document.body.classList.remove("open")}
 function dlgPago(id){
   const[col,r]=findAny(id);if(!r)return;
   const tot=totalDe(r);
-  openDlg(`<h2 id="dlgT">Pago</h2><p class="st" style="margin:-8px 0 14px">${esc(r.cliente||"")} · ${esc(r.perfume||"")} · Total ${money(tot)}</p>
+  openDlg(`<h2 id="dlgT">Seña</h2><p class="st" style="margin:-8px 0 14px">${esc(r.cliente||"")} · ${esc(r.perfume||"")} · Monto ${money(tot)}</p>
   <form id="fPago" data-id="${esc(id)}" data-col="${col}">
    <div class="bigbtns">
-    <button type="button" class="btn pri big" data-set="pagado">✓ Pagó todo</button>
     <button type="button" class="btn big" data-set="mitad">Seña 50% · ${money(tot/2)}</button>
-    <button type="button" class="btn big" data-set="nada">Sin pago</button>
+    <button type="button" class="btn big" data-set="nada">Sin seña</button>
    </div>
    <div class="fg" style="margin-top:14px">
-    <label class="f">Otra seña<input name="sena" inputmode="numeric" value="${r.pagado?"":esc(num(r.sena)||"")}" placeholder="$0"></label>
+    <label class="f">Otro monto de seña<input name="sena" inputmode="numeric" value="${esc(num(r.sena)||"")}" placeholder="$0"></label>
     <div class="f">Medio de pago<div class="seg" data-seg="medio">${MEDIOS.map(m=>`<button type="button" data-v="${m}" aria-pressed="${(r.medio||"")===m}">${m==="Transferencia"?"Transf.":m}</button>`).join("")}</div></div>
    </div>
    <div class="dacts"><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn pri" type="submit">Guardar seña</button></div>
@@ -445,11 +478,10 @@ function dlgEdit(id){
    <label class="f">Fragancia<input name="perfume" list="perfList" value="${esc(r.perfume||"")}"></label>
    <div class="f">F/M<div class="seg" data-seg="genero">${["F","M","U"].map(x=>`<button type="button" data-v="${x}" aria-pressed="${g===x}">${GEN[x]}</button>`).join("")}</div></div>
    <label class="f">Mes<input name="mes" type="month" value="${esc(mesDe(r))}"></label>
-   <label class="f">Precio total<input name="total" inputmode="numeric" value="${esc(totalDe(r))}"></label>
+   <label class="f">Monto<input name="total" inputmode="numeric" value="${esc(totalDe(r))}"></label><label class="f">Costo<input name="costo" inputmode="numeric" value="${esc(costoDe(r)||"")}"></label>
    <label class="f">Seña<input name="sena" inputmode="numeric" value="${esc(num(r.sena)||"")}"></label>
    <label class="tick sm w"><input type="checkbox" name="pagado"${r.pagado?" checked":""}><i></i><em>Pagó todo</em></label>
    <div class="f w">Medio de pago<div class="seg" data-seg="medio">${MEDIOS.map(m=>`<button type="button" data-v="${m}" aria-pressed="${(r.medio||"")===m}">${m}</button>`).join("")}</div></div>
-   <label class="f w">Observaciones<input name="obs" value="${esc(r.obs||r.notas||"")}"></label>
   </div>
   <div class="dacts"><button type="button" class="btn del" id="delBtn" style="margin-right:auto">Borrar</button><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`);
 }
@@ -478,8 +510,8 @@ function parsePegado(txt){
     const r={mes:y+"-"+pad(m),fecha:y+"-"+pad(m)+"-01",cliente:c[1]||"",perfume:c[2]||"",
       genero:g.startsWith("f")?"F":g.startsWith("m")?"M":g.startsWith("u")?"U":"",
       pagado:pago==="total"||pago==="pagado"||pago==="si",sena:0,
-      medio:(()=>{const x=norm(c[5]);return x.startsWith("trans")?"Transferencia":x.startsWith("efec")?"Efectivo":x.startsWith("cuot")||x.startsWith("tarj")?"Cuotas":(c[5]||"")})(),
-      obs:c[7]||"",total:PRE.contado,creado:Date.now()};
+      medio:(()=>{const x=norm(c[5]);return x.startsWith("trans")?"Transferencia":x.startsWith("efec")?"Efectivo":x.startsWith("cuot")||x.startsWith("tarj")?"Tarjeta":(c[5]||"")})(),
+      obs:c[7]||"",total:PRE.contado,...(PRE.costo?{costo:PRE.costo}:{}),creado:Date.now()};
     if(!r.pagado&&num(c[4])>0)r.sena=num(c[4]);
     r._ent=norm(c[6])==="si"||norm(c[6])==="x";
     return r;
@@ -503,6 +535,12 @@ $("#view").addEventListener("input",e=>{
 $("#view").addEventListener("change",async e=>{
   const qf=e.target.closest("#quick");
   if(qf&&e.target.name==="pagado"){form.pagado=e.target.checked;qf.sena.disabled=form.pagado;if(form.pagado)qf.sena.value="";return}
+  const pg=e.target.closest("[data-pag]");
+  if(pg){const[col,r]=findAny(pg.dataset.pag);if(!r)return;pg.disabled=true;
+    if(await put(col,r.id,{...strip(r),pagado:pg.checked}))toast(pg.checked?"✓ Pagado":"Marcado como no pagado");return}
+  const rt=e.target.closest("[data-ret]");
+  if(rt){const[col,r]=findAny(rt.dataset.ret);if(!r)return;rt.disabled=true;
+    if(await put(col,r.id,{...strip(r),retirado:rt.checked}))toast(rt.checked?"✓ Retirado: ya está en casa":"Marcado como no retirado");return}
   const t=e.target.closest("[data-ent]");if(!t)return;
   t.disabled=true;
   if(t.checked)await entregar(t.dataset.ent);else await devolver(t.dataset.ent);
@@ -511,7 +549,7 @@ $("#view").addEventListener("submit",async e=>{
   if(e.target.id!=="quick")return;e.preventDefault();
   const f=e.target,cli=f.cliente.value.trim(),fr=f.perfume.value.trim();
   if(!cli&&!fr){toast("Escribí al menos el cliente o la fragancia");f.cliente.focus();return}
-  const d={mes:thisYm(),fecha:today(),cliente:cli,perfume:fr,genero:form.genero||genSugerido(fr),pagado:form.pagado,sena:form.pagado?0:num(f.sena.value),medio:form.medio,obs:f.obs.value.trim(),total:PRE.contado,creado:Date.now()};
+  const d={mes:thisYm(),fecha:today(),cliente:cli,perfume:fr,genero:form.genero||genSugerido(fr),pagado:form.pagado,sena:form.pagado?0:num(f.sena.value),medio:form.medio,total:PRE.contado,...(PRE.costo?{costo:PRE.costo}:{}),creado:Date.now()};
   const btn=f.querySelector(".q-add");btn.disabled=true;
   if(await put("encargues",newId(),d,true)){
     f.reset();form.genero="";form.pagado=false;f.sena.disabled=false;
@@ -522,12 +560,13 @@ $("#view").addEventListener("submit",async e=>{
 });
 $("#view").addEventListener("click",async e=>{
   const m=e.target.closest("[data-m]");if(m){mesF=m.dataset.m;render();return}
+  const as=e.target.closest("[data-asel]");if(as){adminSel=as.dataset.asel;render();return}
   const p=e.target.closest("[data-pago]");if(p){dlgPago(p.dataset.pago);return}
   const ed=e.target.closest("[data-ed]");if(ed){dlgEdit(ed.dataset.ed);return}
   const pf=e.target.closest("[data-perf]");if(pf){dlgPerf(pf.dataset.perf);return}
   if(e.target.id==="addPerf"){dlgPerf("");return}
   if(e.target.id==="pegar"){dlgPegar();return}
-  if(e.target.id==="savePre"){const n={contado:num($("#pr-contado").value),c3:num($("#pr-c3").value),c6:num($("#pr-c6").value)};if(await put("config","precios",n))toast("Precios guardados")}
+
 });
 
 $("#dlg").addEventListener("input",e=>{
@@ -542,10 +581,8 @@ $("#dlg").addEventListener("click",async e=>{
   const s=e.target.closest("[data-set]");
   if(s){const f=$("#fPago"),[col,r]=findAny(f.dataset.id);if(!r)return;
     const d={...strip(r),medio:segVal(f,"medio")||r.medio||""};
-    if(s.dataset.set==="pagado"){d.pagado=true}
-    else if(s.dataset.set==="mitad"){d.pagado=false;d.sena=Math.round(totalDe(r)/2)}
-    else{d.pagado=false;d.sena=0}
-    closeForm();if(await put(col,r.id,d))toast(d.pagado?"✓ Pagado":"Pago actualizado");return}
+    if(s.dataset.set==="mitad")d.sena=Math.round(totalDe(r)/2);else d.sena=0;
+    closeForm();if(await put(col,r.id,d))toast("Seña: "+(d.sena?money(d.sena):"sin seña"));return}
   if(e.target.id==="delBtn"){
     const b=e.target;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="¿Seguro? Tocá de nuevo";return}
     const f=b.closest("form");
@@ -554,14 +591,29 @@ $("#dlg").addEventListener("click",async e=>{
   }
 });
 $("#dlg").addEventListener("change",e=>{const f=e.target.closest("#fEdit");if(f&&e.target.name==="pagado")f.sena.disabled=e.target.checked});
+$("#view").addEventListener("submit",async e=>{
+  if(e.target.id!=="fPrecio")return;e.preventDefault();
+  const n=num($("#pr-contado").value),c=num($("#pr-costo").value);if(!n){toast("Escribí el precio de venta");return}
+  const btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Guardando…";
+  const viejo={...PRE},fijar=[];
+  for(const[col,arr]of[["encargues",E],["ventas",V]])for(const r of arr){
+    const d={};if(!num(r.total))d.total=viejo.contado;
+    if((r.costo==null||r.costo==="")&&viejo.costo>0)d.costo=viejo.costo;
+    if(Object.keys(d).length)fijar.push([col,r,d]);
+  }
+  for(const[col,r,d]of fijar)await put(col,r.id,{...strip(r),...d},true);
+  if(await put("config","precios",{contado:n,c3:PRE.c3,c6:PRE.c6,costo:c}))toast("Guardado · costo "+money(c)+" · venta "+money(n)+" · desde ahora");
+  btn.disabled=false;btn.textContent="Guardar";
+});
 $("#dlg").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.target;
+
   if(f.id==="fPago"){const[col,r]=findAny(f.dataset.id);if(!r)return;
-    const d={...strip(r),pagado:false,sena:num(f.sena.value),medio:segVal(f,"medio")||r.medio||""};
+    const d={...strip(r),sena:num(f.sena.value),medio:segVal(f,"medio")||r.medio||""};
     closeForm();if(await put(col,r.id,d))toast("Seña guardada");return}
   if(f.id==="fEdit"){const[col,r]=findAny(f.dataset.id);if(!r)return;
     const mes=/^\d{4}-\d\d$/.test(f.mes.value)?f.mes.value:mesDe(r);
-    const d={...strip(r),cliente:f.cliente.value.trim(),perfume:f.perfume.value.trim(),genero:segVal(f,"genero"),mes,fecha:mes===mesDe(r)?r.fecha:mes+"-01",total:num(f.total.value)||PRE.contado,pagado:f.pagado.checked,sena:f.pagado.checked?num(r.sena):num(f.sena.value),medio:segVal(f,"medio"),obs:f.obs.value.trim()};
+    const d={...strip(r),cliente:f.cliente.value.trim(),perfume:f.perfume.value.trim(),genero:segVal(f,"genero"),mes,fecha:mes===mesDe(r)?r.fecha:mes+"-01",total:num(f.total.value)||totalDe(r),...(f.costo.value.trim()?{costo:num(f.costo.value)}:{}),pagado:f.pagado.checked,sena:f.pagado.checked?num(r.sena):num(f.sena.value),medio:segVal(f,"medio")};
     delete d.notas;closeForm();if(await put(col,r.id,d))toast("Guardado");return}
   if(f.id==="fPerf"){const id=f.dataset.id||newId(),old=P.find(x=>x.id===id)||{};
     const d={...strip(old),nombre:f.nombre.value.trim(),marca:f.marca.value.trim(),genero:GEN[segVal(f,"genero")]||"Unisex",disponible:f.disponible.checked,creado:old.creado||Date.now()};
@@ -590,7 +642,7 @@ async function pull(){
     const j=await r.json();
     if(!r.ok){status("Error");banner(j.error||"No se pudo leer la base de datos.");return}
     E=j.encargues||[];V=j.ventas||[];P=j.perfumes||[];
-    const d=j.precios||{};PRE={contado:num(d.contado)||35000,c3:num(d.c3)||45000,c6:num(d.c6)||51000};
+    const d=j.precios||{};PRE={contado:num(d.contado)||35000,c3:num(d.c3)||45000,c6:num(d.c6)||51000,costo:num(d.costo)};
     banner("");status("Actualizado "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}));
     if(!document.body.classList.contains("open"))render();
   }catch(e){status("Sin conexión")}
@@ -617,7 +669,7 @@ $("#logout").addEventListener("click",async()=>{
   E=[];V=[];P=[];render();clearInterval(pollT);showLogin("Sesión cerrada.");
 });
 
-try{const t=localStorage.getItem("vo-tab");if(["encargues","ventas","resumen","perfumes"].includes(t))tab=t}catch(x){}
+try{const t=localStorage.getItem("vo-tab");if(["encargues","ventas","admin"].includes(t))tab=t}catch(x){}
 render();
 (async()=>{
   try{const r=await fetch("/api/login",{credentials:"same-origin",cache:"no-store"});const j=await r.json();
