@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
       if (col === "config" && id === "precios") {
         const d = b.data || {};
         const n = (v, def) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.round(Number(v)) : def);
-        const precios = { contado: n(d.contado, PRECIOS.contado), c3: n(d.c3, PRECIOS.c3), c6: n(d.c6, PRECIOS.c6) };
+        const precios = { contado: n(d.contado, PRECIOS.contado), c3: n(d.c3, PRECIOS.c3), c6: n(d.c6, PRECIOS.c6), costo: n(d.costo, 0) };
         await redis("SET", "vo:precios", JSON.stringify(precios));
         return send(res, 200, { ok: true });
       }

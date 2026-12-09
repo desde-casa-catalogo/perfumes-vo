@@ -16,7 +16,8 @@ module.exports = async (req, res) => {
     }
     perfumes.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
     let precios = PRECIOS;
-    try { if (p) precios = { ...PRECIOS, ...JSON.parse(p) }; } catch {}
+    try { if (p) { const d = JSON.parse(p); precios = { contado: Number(d.contado) || PRECIOS.contado, c3: Number(d.c3) || PRECIOS.c3, c6: Number(d.c6) || PRECIOS.c6 }; } } catch {}
+    // el costo es privado: nunca se envía a la página pública
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=300");
